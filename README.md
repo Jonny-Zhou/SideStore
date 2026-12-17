@@ -1,47 +1,54 @@
 # SideStore
 
-> SideStore is an *untethered, community driven* alternative app store for non-jailbroken iOS devices 
+> SideStore 是面向非越狱 iOS 设备的*免系留、社区驱动*的第三方应用商店
+
+> **Jonny 维护说明**：本仓为 [Jonny-Zhou](https://github.com/Jonny-Zhou) 维护的 SideStore fork。中文说明由 Jonny-Zhou 整理翻译；项目原作者与上游归属见上游仓库 [SideStore/SideStore](https://github.com/SideStore/SideStore)，许可证文件与版权声明保持原样。
+> - Jonny's Apps 合并源：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json`
+> - Jonny 的 AltStore fork：https://github.com/Jonny-Zhou/AltStore
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://makeapullrequest.com)
-[![Nightly SideStore build](https://github.com/SideStore/SideStore/actions/workflows/nightly.yml/badge.svg)](https://github.com/SideStore/SideStore/actions/workflows/nightly.yml)
-[![.github/workflows/beta.yml](https://github.com/SideStore/SideStore/actions/workflows/beta.yml/badge.svg)](https://github.com/SideStore/SideStore/actions/workflows/beta.yml)
+[![Nightly SideStore build](https://github.com/Jonny-Zhou/SideStore/actions/workflows/nightly.yml/badge.svg)](https://github.com/Jonny-Zhou/SideStore/actions/workflows/nightly.yml)
+[![.github/workflows/beta.yml](https://github.com/Jonny-Zhou/SideStore/actions/workflows/beta.yml/badge.svg)](https://github.com/Jonny-Zhou/SideStore/actions/workflows/beta.yml)
 [![Discord](https://img.shields.io/discord/949183273383395328?label=Discord)](https://dis.sidestore.io)
 
-![Alt](https://repobeats.axiom.co/api/embed/3a329ce95955690b9a9366f8d5598626a847d96c.svg "Repobeats analytics image")
+SideStore 是一款 iOS 应用，只用你的 Apple ID 就能把应用侧载到 iOS 设备上。SideStore 用你的个人开发者证书重新签名应用，再通过[专门设计的 VPN](https://github.com/jkcoxson/em_proxy) 让 iOS 完成安装。SideStore 还会在后台定期「刷新」你的应用，避免 7 天开发者周期到期失效。
 
-SideStore is an iOS application that allows you to sideload apps onto your iOS device with just your Apple ID. SideStore resigns apps with your personal development certificate, and then uses a [specially designed VPN](https://github.com/jkcoxson/em_proxy) in order to trick iOS into installing them. SideStore will periodically "refresh" your apps in the background, to keep their normal 7-day development period from expiring.
+SideStore 的目标是提供免系留的侧载体验。它是 [AltStore](https://github.com/Jonny-Zhou/AltStore) 的社区驱动 fork（上游原作：[rileytestut/AltStore](https://github.com/rileytestut/AltStore)），并已实现社区呼声最高的一些功能。
 
-SideStore's goal is to provide an untethered sideloading experience. It's a community driven fork of [AltStore](https://github.com/rileytestut/AltStore), and has already implemented some of the community's most-requested features.
+（欢迎贡献！🙂）
 
-(Contributions are welcome! 🙂)
+## 下载与软件源
 
-## Requirements
+- Jonny's Apps 合并源（可在 SideStore / AltStore Classic 中添加）：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json`
+- 本仓问题反馈：https://github.com/Jonny-Zhou/SideStore/issues
+
+## 系统要求
 - Xcode 15
 - iOS 14+
-- Rustup (`brew install rustup`)
+- Rustup（`brew install rustup`）
 
-Why iOS 14? Targeting such a recent version of iOS allows us to accelerate development, especially since not many developers have older devices to test on. This is corrobated by the fact that SwiftUI support is much better, allowing us to transistion to a more modern UI codebase.
-## Project Overview
+为什么要求 iOS 14？瞄准较新的 iOS 版本能加快开发进度——毕竟很少有开发者备着旧设备做测试。SwiftUI 支持好得多也印证了这一点，让我们能转向更现代的 UI 代码。
+## 项目概览
 
 ### SideStore
-SideStore is a just regular, sandboxed iOS application. The AltStore app target contains the vast majority of SideStore's functionality, including all the logic for downloading and updating apps through SideStore. SideStore makes heavy use of standard iOS frameworks and technologies most iOS developers are familiar with.
+SideStore 只是一个普通的沙盒化 iOS 应用。AltStore 应用 target 包含 SideStore 的绝大部分功能，包括通过 SideStore 下载、更新应用的全部逻辑。SideStore 大量使用多数 iOS 开发者熟悉的标准 iOS 框架与技术。
 
 ### EM Proxy
-[EM Proxy](https://github.com/jkcoxson/em_proxy) powers the defining feature of SideStore: untethered app installation. By leveraging a custom-built App Store app with additional entitlements ([LocalDevVPN](https://github.com/jkcoxson/LocalDevVPN)) to create the VPN tunnel for us, it allows SideStore to take advantage of [Jitterbug](https://github.com/osy/Jitterbug)'s loopback method without requiring a paid developer account.
+[EM Proxy](https://github.com/jkcoxson/em_proxy) 是 SideStore 标志性功能——免系留安装——的动力来源。它借助一款带额外 entitlements 的自制 App Store 应用（[LocalDevVPN](https://github.com/jkcoxson/LocalDevVPN)）为我们建立 VPN 隧道，让 SideStore 能使用 [Jitterbug](https://github.com/osy/Jitterbug) 的回环方法，且不需要付费开发者账号。
 
 ### Minimuxer
-[Minimuxer](https://github.com/jkcoxson/minimuxer) is a lockdown muxer that can run inside iOS’s sandbox. It replicates Apple’s usbmuxd protocol on macOS to “discover” devices to interface with LocalDevVPN on-device.
+[Minimuxer](https://github.com/jkcoxson/minimuxer) 是能在 iOS 沙盒内运行的 lockdown muxer。它复刻 macOS 上 Apple 的 usbmuxd 协议来「发现」设备，并与设备端的 LocalDevVPN 交互。
 
 ### Roxas
-[Roxas](https://github.com/rileytestut/roxas) is Riley Testut's internal framework from AltStore used across many of their iOS projects, developed to simplify a variety of common tasks used in iOS development.
+[Roxas](https://github.com/rileytestut/roxas) 是 Riley Testut 的 AltStore 内部框架，用于其多个 iOS 项目，旨在简化 iOS 开发中的各种常见任务。
 
-We're hoping to eventually eliminate our dependency on it, as it increases the amount of unnecessary Objective-C in the project.
+我们希望最终去掉对它的依赖，因为它给项目带来了不必要的 Objective-C。
 
-## Contributing/Compilation Instructions
+## 贡献 / 编译说明
 
-Please see [CONTRIBUTING.md](./CONTRIBUTING.md)
+请看 [CONTRIBUTING.md](./CONTRIBUTING.md)（英文原文）。
 
-## Licensing
+## 许可证
 
-This project is licensed under the **AGPLv3 license**.
+本项目采用 **AGPLv3 许可证**。
