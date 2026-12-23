@@ -3,7 +3,6 @@
 > SideStore 是面向非越狱 iOS 设备的*免系留、社区驱动*的第三方应用商店
 
 > **Jonny 维护说明**：本仓为 [Jonny-Zhou](https://github.com/Jonny-Zhou) 维护的 SideStore fork。中文说明由 Jonny-Zhou 整理翻译；项目原作者与上游归属见上游仓库 [SideStore/SideStore](https://github.com/SideStore/SideStore)，许可证文件与版权声明保持原样。
-> - Jonny's Apps 合并源：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json`
 > - Jonny 的 AltStore fork：https://github.com/Jonny-Zhou/AltStore
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
@@ -20,7 +19,6 @@ SideStore 的目标是提供免系留的侧载体验。它是 [AltStore](https:/
 
 ## 下载与软件源
 
-- Jonny's Apps 合并源（可在 SideStore / AltStore Classic 中添加）：`https://raw.githubusercontent.com/Jonny-Zhou/Source/release/apps.json`
 - 本仓问题反馈：https://github.com/Jonny-Zhou/SideStore/issues
 
 ## 系统要求
